@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Koleksi busana muslim DEINSA. Filter kategori, urutkan harga, simpan favorit.">
+  <link rel="icon" href="https://lh3.googleusercontent.com/d/1XzBVc2AJfLyCVg3R8Vmvb3a03cWFUoHt">
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1XzBVc2AJfLyCVg3R8Vmvb3a03cWFUoHt">
+  <title>Koleksi | DEINSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="koleksi">
+  <main>
+    <div class="wrap">
+      <div class="page-head"><h1>Koleksi</h1><p>Temukan busana favoritmu. Tekan ikon hati untuk menyimpan.</p></div>
+
+      <div class="toolbar">
+        <input id="cari" class="search" type="search" placeholder="Cari nama atau kategori..." aria-label="Cari produk">
+        <select id="urut" class="sort" aria-label="Urutkan">
+          <option value="baru">Terbaru</option>
+          <option value="murah">Harga terendah</option>
+          <option value="mahal">Harga tertinggi</option>
+          <option value="nama">Nama A–Z</option>
+        </select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="result-count" id="hitung" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </main>
+
+  <div id="modalDetail" class="modal hidden" role="dialog" aria-modal="true" aria-label="Detail produk">
+    <div class="modal-box" tabindex="-1">
+      <button class="modal-close" type="button" aria-label="Tutup">&times;</button>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/koleksi.js"></script>
+</body>
+</html>

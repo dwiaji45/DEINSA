@@ -1,7 +1,9 @@
 const crypto = require('crypto');
 const { gasUrl, callGas } = require('./_lib/gas');
 
-const ALLOWED = new Set(['verify', 'tambahProduk', 'editStok', 'hapusProduk']);
+const ALLOWED = new Set([
+  'verify', 'tambahProduk', 'editProduk', 'editStok', 'hapusProduk', 'getPesanan', 'ubahStatusPesanan',
+]);
 
 function samePin(input, expected) {
   const a = crypto.createHash('sha256').update(String(input ?? '')).digest();

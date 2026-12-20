@@ -14,7 +14,7 @@
     <h2>Login Admin DEINSA</h2>
     <form id="formLogin">
       <div class="field">
-        <label for="inputPin">Masukkan PIN Keamanan:</label>
+        <label for="inputPin">Masukkan PIN Keamanan</label>
         <input type="password" id="inputPin" required autocomplete="current-password" placeholder="Ketik PIN Anda di sini...">
       </div>
       <p class="error" id="loginError" role="alert"></p>
@@ -24,35 +24,77 @@
 
   <section id="sectionDashboard" class="hidden">
     <div class="topbar">
-      <h2>Kelola Produk DEINSA</h2>
+      <h2>Dashboard DEINSA</h2>
       <button type="button" class="btn-logout" id="btnLogout">Keluar</button>
     </div>
-    <hr>
 
-    <h3>+ Tambah Produk Baru</h3>
-    <form id="formTambah" class="grid-form">
-      <div class="field"><label for="idProduk">ID Produk (Kode Unik)</label><input id="idProduk" required placeholder="Contoh: DSN-004"></div>
-      <div class="field"><label for="namaProduk">Nama Pakaian</label><input id="namaProduk" required placeholder="Contoh: Gamis Sage"></div>
-      <div class="field"><label for="kategoriProduk">Kategori</label><input id="kategoriProduk" required placeholder="Atasan / Bawahan / Aksesoris"></div>
-      <div class="field"><label for="hargaProduk">Harga (Rp)</label><input type="number" min="0" id="hargaProduk" required placeholder="150000"></div>
-      <div class="field"><label for="stokProduk">Jumlah Stok Awal</label><input type="number" min="0" id="stokProduk" required placeholder="20"></div>
-      <div class="field">
-        <label for="gambarProduk">Link/URL Gambar</label>
-        <input id="gambarProduk" required placeholder="https://...">
-        <div class="hint">Lebih dari satu foto? Pisahkan dengan koma.</div>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab on" data-tab="produk" role="tab">Produk</button>
+      <button type="button" class="tab" data-tab="pesanan" role="tab">Pesanan <span class="pill hidden" id="pillBaru"></span></button>
+    </div>
+
+    <!-- ===== TAB PRODUK ===== -->
+    <div id="tabProduk">
+      <h3 id="formJudul">+ Tambah Produk Baru</h3>
+      <form id="formProduk" class="grid-form">
+        <div class="field"><label for="idProduk">ID Produk (kode unik)</label><input id="idProduk" required placeholder="Contoh: DSN-004"></div>
+        <div class="field"><label for="namaProduk">Nama Pakaian</label><input id="namaProduk" required placeholder="Contoh: Gamis Sage"></div>
+        <div class="field"><label for="kategoriProduk">Kategori</label><input id="kategoriProduk" required placeholder="Gamis / Hijab / Tunik ..."></div>
+        <div class="field"><label for="stokProduk">Stok</label><input type="number" min="0" id="stokProduk" required placeholder="20"></div>
+        <div class="field"><label for="hargaProduk">Harga jual (Rp)</label><input type="number" min="0" id="hargaProduk" required placeholder="150000"></div>
+        <div class="field">
+          <label for="coretProduk">Harga coret / sebelum diskon (opsional)</label>
+          <input type="number" min="0" id="coretProduk" placeholder="200000">
+          <div class="hint">Isi lebih tinggi dari harga jual untuk memunculkan label diskon otomatis.</div>
+        </div>
+        <div class="field full">
+          <label for="gambarProduk">Link gambar</label>
+          <input id="gambarProduk" required placeholder="https://...">
+          <div class="hint">Lebih dari satu foto? Pisahkan dengan koma. Foto pertama jadi sampul.</div>
+        </div>
+        <div class="field"><label for="ukuranProduk">Ukuran (opsional)</label><input id="ukuranProduk" placeholder="S, M, L, XL"><div class="hint">Pisahkan dengan koma.</div></div>
+        <div class="field"><label for="warnaProduk">Warna (opsional)</label><input id="warnaProduk" placeholder="Sage, Krem, Hitam"><div class="hint">Pisahkan dengan koma.</div></div>
+        <div class="field">
+          <label for="labelProduk">Label (opsional)</label>
+          <input id="labelProduk" list="daftarLabel" placeholder="Baru / Terlaris">
+          <datalist id="daftarLabel"><option value="Baru"><option value="Terlaris"><option value="Limited"></datalist>
+        </div>
+        <div class="field full"><label for="deskripsiProduk">Deskripsi (opsional)</label><textarea id="deskripsiProduk" rows="3" placeholder="Bahan, ukuran, perawatan..."></textarea></div>
+        <div class="full actions-row">
+          <button type="submit" class="btn-save" id="btnSimpan">Simpan Produk ke Database</button>
+          <button type="button" class="btn-gray hidden" id="btnBatal">Batal Edit</button>
+        </div>
+      </form>
+
+      <hr>
+      <div class="row">
+        <h3>Daftar Inventaris</h3>
+        <div class="row-tools">
+          <input type="search" id="cariAdmin" placeholder="Cari ID / nama / kategori..." aria-label="Cari produk">
+          <button type="button" class="btn-gray" id="btnReload">Muat Ulang</button>
+        </div>
       </div>
-      <div class="field full"><label for="deskripsiProduk">Deskripsi (opsional)</label><input id="deskripsiProduk" placeholder="Bahan, ukuran, perawatan..."></div>
-      <div class="full"><button type="submit" class="btn-save btn-block">Simpan Produk ke Database</button></div>
-    </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:60px">Foto</th><th>Produk</th><th>Harga</th><th>Stok</th><th style="width:230px">Aksi</th></tr></thead>
+          <tbody id="tabelProduk"></tbody>
+        </table>
+      </div>
+    </div>
 
-    <hr>
-
-    <div class="row"><h3>Daftar Inventaris</h3><button type="button" class="btn-gray" id="btnReload">Muat Ulang Data</button></div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>ID</th><th>Nama Produk</th><th>Harga</th><th>Stok</th><th style="width:170px">Aksi</th></tr></thead>
-        <tbody id="tabelBody"></tbody>
-      </table>
+    <!-- ===== TAB PESANAN ===== -->
+    <div id="tabPesanan" class="hidden">
+      <div class="row">
+        <h3>Pesanan Masuk</h3>
+        <button type="button" class="btn-gray" id="btnReloadPesanan">Muat Ulang</button>
+      </div>
+      <p class="hint">Pesanan tercatat dengan status <b>Baru</b>. Stok baru berkurang saat status diubah ke <b>Dikonfirmasi</b> atau <b>Selesai</b> (sekali saja), dan dikembalikan jika dibatalkan setelahnya.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pesanan</th><th>Pelanggan</th><th>Item</th><th>Total</th><th style="width:150px">Status</th></tr></thead>
+          <tbody id="tabelPesanan"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 

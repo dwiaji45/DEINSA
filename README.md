@@ -1,31 +1,36 @@
 # DEINSA
 
-Katalog busana + dashboard admin. Data tetap di Google Sheets (lewat Google Apps Script), hosting di Vercel.
+Katalog busana + dashboard admin. Data di Google Sheets (lewat Google Apps Script), hosting di Vercel.
 
 ```
 public/
-  index.html      katalog, detail produk, keranjang
-  admin.html      dashboard admin (/admin)
-  css/ js/        style & script bersama
+  index.html      Beranda (hero, diskon, terbaru, cara pesan)
+  koleksi.html    Katalog: cari, filter kategori, urutkan, varian, favorit, bagikan
+  tentang / bantuan / kontak .html
+  admin.html      Dashboard admin (/admin): produk + pesanan
+  js/config.js    PENGATURAN TOKO (nomor WA, alamat, jam buka, promo, Instagram)
+  js/ css/        script & style
 api/
-  produk.js       GET  /api/produk  -> daftar produk (cache 60 detik)
-  admin.js        POST /api/admin   -> tambah / edit stok / hapus
-  _lib/gas.js     pemanggil Google Apps Script
+  produk.js       GET  /api/produk   daftar produk (cache 60 detik)
+  pesanan.js      POST /api/pesanan  validasi keranjang (harga & stok dari Sheet), catat pesanan
+  admin.js        POST /api/admin    tambah/edit/hapus produk, stok, lihat & ubah status pesanan
+gas/Code.gs       Kode Google Apps Script (backend Sheets)
 ```
 
-## Deploy ke Vercel
-1. Upload folder ini ke GitHub, lalu *Import Project* di Vercel (Framework: Other, tanpa build command).
-2. Settings > Environment Variables, isi:
-   - `GAS_URL` = URL Web App Apps Script (yang berakhiran `/exec`)
-   - `ADMIN_PIN` = PIN admin
-3. Deploy. Katalog di `/`, admin di `/admin`.
+## Pasang / perbarui
+1. **Apps Script**: salin isi `gas/Code.gs` ke editor Apps Script. Tambah *Script property* `ADMIN_PIN` (sama dengan di Vercel). Jalankan `siapkanSheet()` sekali. Lalu *Deploy > Manage deployments > Edit > New version*. URL `/exec` tetap sama.
+2. **Vercel** > Settings > Environment Variables: `GAS_URL` dan `ADMIN_PIN`. Push ke GitHub, Vercel deploy otomatis.
 
-Lokal: `npm i -g vercel`, salin `.env.example` ke `.env.local`, jalankan `vercel dev`.
+## Kolom Sheet "Produk" (urutan bebas, dibaca dari nama header)
+`ID_Produk | Nama_Produk | Kategori | Harga | Harga_Coret | Stok | URL_Gambar | Deskripsi | Ukuran | Warna | Label`
 
-## Skema kolom Google Sheet
-`ID_Produk | Nama_Produk | Kategori | Harga | Stok | URL_Gambar | Deskripsi`
-(`URL_Gambar` boleh banyak, pisahkan koma. `Deskripsi` opsional.)
+- `Harga_Coret` > `Harga` otomatis memunculkan badge diskon.
+- `Ukuran` / `Warna`: pisahkan dengan koma. Jika diisi, pelanggan wajib memilih.
+- `URL_Gambar`: boleh banyak, pisahkan koma.
+- Sheet baru **"Pesanan"** dibuat otomatis oleh `siapkanSheet()`.
 
-## Catatan Apps Script
-- Aksi `tambahProduk` sekarang juga mengirim field `deskripsi`; tambahkan kolom Deskripsi di `appendRow` jika ingin tersimpan.
-- Jika GAS masih memeriksa PIN sendiri, nilainya harus sama dengan `ADMIN_PIN`.
+## Alur pesanan
+Checkout mencatat pesanan berstatus **Baru** lalu membuka WhatsApp dengan nomor pesanan. Stok baru berkurang saat admin mengubah status ke **Dikonfirmasi/Selesai** (sekali saja), dan dikembalikan jika dibatalkan setelahnya.
+
+## Teks yang perlu disesuaikan
+Teks contoh (bukan fakta toko): jam buka di `config.js`, cerita brand di `tentang.html`, jawaban FAQ di `bantuan.html`.
