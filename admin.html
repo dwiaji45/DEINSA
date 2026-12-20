@@ -3,52 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
   <title>Dashboard Admin - DEINSA</title>
   <style>
-    /* Styling Dashboard Admin */
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background-color: #f4f4f9; color: #333; }
-    .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-    .hidden { display: none; }
-    
-    /* Form & Input */
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f4f4f9; color: #333; }
+    .container { max-width: 960px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,.1); }
+    .hidden { display: none !important; }
     form div { margin-bottom: 15px; }
     label { display: block; margin-bottom: 5px; font-weight: bold; color: #2c3e50; }
-    input { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
-    input:focus { border-color: #3498db; outline: none; }
-    
-    /* Tombol */
-    button { padding: 10px 18px; background: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s; }
+    input, textarea { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; }
+    input:focus, textarea:focus { border-color: #3498db; outline: none; }
+    button { padding: 10px 18px; background: #3498db; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
     button:hover { background: #2980b9; }
+    button:disabled { opacity: .6; cursor: wait; }
     button.logout-btn { background: #e74c3c; float: right; margin-top: -10px; }
-    button.logout-btn:hover { background: #c0392b; }
-    button.btn-edit { background: #f39c12; margin-right: 5px; }
-    button.btn-edit:hover { background: #d68910; }
+    button.btn-edit { background: #f39c12; }
+    button.btn-foto { background: #8e44ad; }
     button.btn-hapus { background: #e74c3c; }
-    button.btn-hapus:hover { background: #c0392b; }
-    
-    /* Tabel */
+    button.btn-abu { background: #95a5a6; }
+    button.btn-ok { background: #2ecc71; }
     table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
-    th, td { border: 1px solid #ecf0f1; padding: 12px; text-align: left; }
-    th { background-color: #2c3e50; color: white; }
-    tr:nth-child(even) { background-color: #f9f9f9; }
-    
+    th, td { border: 1px solid #ecf0f1; padding: 10px; text-align: left; vertical-align: middle; }
+    th { background: #2c3e50; color: #fff; }
+    tr:nth-child(even) { background: #f9f9f9; }
+    td.aksi button { margin: 2px 3px 2px 0; padding: 8px 12px; font-size: 13px; }
+    .namacell { display: flex; gap: 10px; align-items: center; }
+    .thumb { width: 48px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; flex-shrink: 0; background: #eee; }
     hr { border: 0; height: 1px; background: #eee; margin: 25px 0; }
     .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
     .full-width { grid-column: span 2; }
+    .hint { font-size: 12px; color: #7f8c8d; margin-top: 4px; }
+    .status { font-size: 13px; color: #2c3e50; margin-top: 6px; min-height: 16px; }
+    .preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .preview img { width: 80px; height: 80px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
+
+    /* Galeri foto (urutan, hapus) */
+    .galeri { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; min-height: 40px; }
+    .g-item { position: relative; width: 120px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; background: #fafafa; }
+    .g-item img { width: 100%; height: 120px; object-fit: cover; display: block; }
+    .g-no { position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,.65); color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; }
+    .g-act { display: flex; }
+    .g-act button { flex: 1; padding: 6px 0; border-radius: 0; background: #ecf0f1; color: #2c3e50; font-size: 14px; }
+    .g-act button:hover { background: #dfe6e9; }
+    .g-act button.g-del { background: #fadbd8; color: #c0392b; }
+    .g-kosong { color: #95a5a6; font-size: 13px; align-self: center; }
+
+    /* Modal edit */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: flex-start; justify-content: center; padding: 30px 15px; overflow-y: auto; z-index: 50; }
+    .modal-box { background: #fff; width: 100%; max-width: 720px; border-radius: 12px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,.3); }
+    .modal-box h3 { margin-top: 0; }
+    .baris-btn { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
+    @media (max-width: 640px) { .grid-form { grid-template-columns: 1fr; } .full-width { grid-column: span 1; } }
   </style>
 </head>
 <body>
-
 <div class="container">
 
   <div id="section-login">
-    <h2 style="text-align: center; color: #2c3e50;">Login Admin DEINSA</h2>
-    <form id="form-login" onsubmit="prosesLogin(event)" style="max-width: 400px; margin: 0 auto;">
+    <h2 style="text-align:center;color:#2c3e50">Login Admin DEINSA</h2>
+    <form onsubmit="prosesLogin(event)" style="max-width:400px;margin:0 auto">
       <div>
         <label for="input-pin">Masukkan PIN Keamanan:</label>
         <input type="password" id="input-pin" required placeholder="Ketik PIN Anda di sini...">
       </div>
-      <button type="submit" style="width: 100%;">Masuk ke Dashboard</button>
+      <button type="submit" style="width:100%">Masuk ke Dashboard</button>
     </form>
   </div>
 
@@ -57,236 +75,359 @@
     <h2>Kelola Produk DEINSA</h2>
     <hr>
 
-    <h3><span style="color:#2c3e50;">+</span> Tambah Produk Baru</h3>
+    <h3>+ Tambah Produk Baru</h3>
     <form id="form-tambah-produk" onsubmit="tambahProduk(event)" class="grid-form">
-      <div>
-        <label>ID Produk (Kode Unik):</label>
-        <input type="text" id="idProduk" placeholder="Contoh: DSN-004" required>
-      </div>
-      <div>
-        <label>Nama Pakaian:</label>
-        <input type="text" id="namaProduk" placeholder="Contoh: Kemeja Putih" required>
-      </div>
-      <div>
-        <label>Kategori:</label>
-        <input type="text" id="kategoriProduk" placeholder="Atasan / Bawahan / Aksesoris" required>
-      </div>
-      <div>
-        <label>Harga (Rp):</label>
-        <input type="number" id="hargaProduk" placeholder="Contoh: 150000" required>
-      </div>
-      <div>
-        <label>Jumlah Stok Awal:</label>
-        <input type="number" id="stokProduk" placeholder="Contoh: 20" required>
-      </div>
-      <div>
-        <label>Link/URL Gambar:</label>
-        <input type="url" id="gambarProduk" placeholder="https://..." required>
+      <div><label>ID Produk (Kode Unik):</label><input type="text" id="idProduk" placeholder="Contoh: DSN-004" required></div>
+      <div><label>Nama Pakaian:</label><input type="text" id="namaProduk" placeholder="Contoh: Kemeja Putih" required></div>
+      <div><label>Kategori:</label><input type="text" id="kategoriProduk" placeholder="Atasan / Bawahan / Aksesoris" required></div>
+      <div><label>Harga (Rp):</label><input type="number" id="hargaProduk" placeholder="Contoh: 150000" required min="0"></div>
+      <div><label>Jumlah Stok Awal:</label><input type="number" id="stokProduk" placeholder="Contoh: 20" required min="0"></div>
+      <div></div>
+      <div class="full-width">
+        <label>Foto Produk (bisa pilih banyak, foto pertama jadi foto utama):</label>
+        <input type="file" id="fileFoto" accept="image/*" multiple onchange="tampilPreview()">
+        <div class="hint">Foto otomatis dikecilkan (maks 1400px) lalu disimpan di GitHub. Urutan bisa diubah nanti lewat tombol "Foto".</div>
+        <div class="preview" id="preview"></div>
+        <div class="status" id="status-upload"></div>
       </div>
       <div class="full-width">
-        <button type="submit" style="width: 100%; background: #2ecc71;">Simpan Produk ke Database</button>
+        <label>Atau link gambar manual (opsional, pisahkan koma):</label>
+        <input type="text" id="gambarManual" placeholder="https://...">
+      </div>
+      <div class="full-width">
+        <label>Deskripsi (penting untuk Google):</label>
+        <textarea id="deskripsiProduk" rows="4" placeholder="Bahan, ukuran, warna, cara perawatan..."></textarea>
+      </div>
+      <div class="full-width">
+        <button type="submit" id="btn-simpan" class="btn-ok" style="width:100%">Simpan Produk ke Database</button>
       </div>
     </form>
 
     <hr>
-
-    <div style="display: flex; justify-content: space-between; align-items: center;">
+    <div style="display:flex;justify-content:space-between;align-items:center">
       <h3>Daftar Inventaris</h3>
-      <button onclick="muatDaftarProduk()" style="background: #95a5a6;">Muat Ulang Data</button>
+      <button onclick="muatDaftarProduk()" class="btn-abu">Muat Ulang Data</button>
     </div>
-    
     <table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Nama Produk</th>
-          <th>Harga</th>
-          <th>Stok</th>
-          <th style="width: 170px;">Aksi</th>
-        </tr>
-      </thead>
-      <tbody id="tabel-produk-body">
-        <tr><td colspan="5" style="text-align: center;">Memuat data dari Google Sheets...</td></tr>
-      </tbody>
+      <thead><tr><th>ID</th><th>Nama Produk</th><th>Harga</th><th>Stok</th><th style="width:210px">Aksi</th></tr></thead>
+      <tbody id="tabel-produk-body"><tr><td colspan="5" style="text-align:center">Memuat data...</td></tr></tbody>
     </table>
-  </div>
 
+    <hr>
+    <h3>Slideshow Foto Beranda (Hero)</h3>
+    <div class="hint">Foto bergantian otomatis di halaman depan. Pakai foto landscape (mis. 1600x900), maks 8 foto. Foto dikecilkan otomatis (maks 1920px).</div>
+    <div class="galeri" id="heroGaleri"></div>
+    <div>
+      <input type="file" id="heroFile" accept="image/*" multiple>
+      <div class="baris-btn" style="justify-content:flex-start">
+        <button type="button" class="btn-foto" onclick="tambahFoto('heroGaleri','heroFile','hero',1920,'heroStatus',8)">Upload &amp; Tambah</button>
+        <button type="button" class="btn-ok" onclick="simpanHero()">Simpan Slideshow</button>
+      </div>
+      <div class="status" id="heroStatus"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal edit produk -->
+<div id="modal-edit" class="modal hidden">
+  <div class="modal-box">
+    <h3>Edit Produk <span id="e-judul" style="color:#7f8c8d"></span></h3>
+    <form id="form-edit" onsubmit="simpanEdit(event)" class="grid-form">
+      <input type="hidden" id="e-id">
+      <div><label>Nama Pakaian:</label><input type="text" id="e-nama" required></div>
+      <div><label>Kategori:</label><input type="text" id="e-kategori" required></div>
+      <div><label>Harga (Rp):</label><input type="number" id="e-harga" required min="0"></div>
+      <div><label>Stok:</label><input type="number" id="e-stok" required min="0"></div>
+      <div class="full-width">
+        <label>Foto Produk (foto nomor 1 = foto utama di katalog):</label>
+        <div class="galeri" id="editGaleri"></div>
+        <input type="file" id="editFile" accept="image/*" multiple>
+        <div class="baris-btn" style="justify-content:flex-start">
+          <button type="button" class="btn-foto" onclick="tambahFoto('editGaleri','editFile',document.getElementById('e-id').value,1400,'editStatus',10)">Upload &amp; Tambah Foto</button>
+        </div>
+        <div class="status" id="editStatus"></div>
+      </div>
+      <div class="full-width">
+        <label>Deskripsi:</label>
+        <textarea id="e-deskripsi" rows="5"></textarea>
+      </div>
+      <div class="full-width baris-btn">
+        <button type="button" class="btn-abu" onclick="tutupEdit()">Batal</button>
+        <button type="submit" id="btn-simpan-edit" class="btn-ok">Simpan Perubahan</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <script>
-  // URL Web App GAS Anda (SUDAH DIPERBARUI)
   const urlAPI = 'https://script.google.com/macros/s/AKfycbzVUGRXk3b-JEBc86Gu_BZ4oep1CR6dMcISknFtSYrNJCMadYvGenMq-ZJPAlqFa73fLQ/exec';
+  const KUALITAS = 0.82;
 
-  // 1. CEK STATUS LOGIN SAAT HALAMAN DIMUAT
-  window.onload = function() {
-    const savedPin = sessionStorage.getItem('adminPin');
-    if (savedPin) {
-      tampilkanDashboard();
-    }
-  };
+  let dataProduk = [];
+  const galeri = { editGaleri: [], heroGaleri: [] };
 
-  // 2. FUNGSI LOGIN
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pecah = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
+
+  window.onload = () => { if (sessionStorage.getItem('adminPin')) tampilkanDashboard(); };
+
   function prosesLogin(e) {
     e.preventDefault();
-    const pin = document.getElementById('input-pin').value;
-    sessionStorage.setItem('adminPin', pin); // Simpan PIN di memori browser
+    sessionStorage.setItem('adminPin', document.getElementById('input-pin').value);
     tampilkanDashboard();
   }
-
-  // 3. FUNGSI LOGOUT
   function prosesLogout() {
     sessionStorage.removeItem('adminPin');
     document.getElementById('section-dashboard').classList.add('hidden');
     document.getElementById('section-login').classList.remove('hidden');
     document.getElementById('input-pin').value = '';
   }
-
-  // 4. MASUK KE DASHBOARD & MUAT DATA
   function tampilkanDashboard() {
     document.getElementById('section-login').classList.add('hidden');
     document.getElementById('section-dashboard').classList.remove('hidden');
     muatDaftarProduk();
+    muatHero();
   }
 
-  // 5. AMBIL DATA DARI SPREADSHEET
+  async function kirim(payload) {
+    const r = await fetch(urlAPI, { method: 'POST', body: JSON.stringify({ ...payload, pin: sessionStorage.getItem('adminPin') }) });
+    const h = await r.json();
+    if (h.status !== 'Success' && /PIN/i.test(h.message || '')) prosesLogout();
+    return h;
+  }
+
+  /* ---------- Daftar produk ---------- */
   async function muatDaftarProduk() {
     const tbody = document.getElementById('tabel-produk-body');
-    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">Sedang menyinkronkan data...</td></tr>';
-    
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center">Sedang menyinkronkan data...</td></tr>';
     try {
-      const response = await fetch(`${urlAPI}?action=getProduk`);
-      const data = await response.json();
-      
-      let html = '';
-      if (data.length === 0) {
-        html = '<tr><td colspan="5" style="text-align: center;">Belum ada produk di database.</td></tr>';
-      } else {
-        data.forEach(item => {
-          html += `
-            <tr>
-              <td><strong>${item.ID_Produk}</strong></td>
-              <td>${item.Nama_Produk}<br><small style="color:#7f8c8d;">${item.Kategori}</small></td>
-              <td>Rp ${item.Harga.toLocaleString('id-ID')}</td>
-              <td><strong>${item.Stok}</strong></td>
-              <td>
-                <button class="btn-edit" onclick="editStok('${item.ID_Produk}', ${item.Stok})">Edit Stok</button>
-                <button class="btn-hapus" onclick="hapusProduk('${item.ID_Produk}')">Hapus</button>
-              </td>
-            </tr>
-          `;
-        });
-      }
-      tbody.innerHTML = html;
+      dataProduk = await (await fetch(`${urlAPI}?action=getProduk`)).json();
+      if (!Array.isArray(dataProduk) || !dataProduk.length) { dataProduk = []; tbody.innerHTML = '<tr><td colspan="5" style="text-align:center">Belum ada produk.</td></tr>'; return; }
+      tbody.innerHTML = dataProduk.map(i => `
+        <tr>
+          <td><strong>${esc(i.ID_Produk)}</strong></td>
+          <td><div class="namacell">
+            <img class="thumb" src="${esc(pecah(i.URL_Gambar)[0] || '')}" alt="" loading="lazy">
+            <div>${esc(i.Nama_Produk)}<br><small style="color:#7f8c8d">${esc(i.Kategori)} &middot; ${pecah(i.URL_Gambar).length} foto</small></div>
+          </div></td>
+          <td>Rp ${Number(i.Harga).toLocaleString('id-ID')}</td>
+          <td><strong>${esc(i.Stok)}</strong></td>
+          <td class="aksi">
+            <button class="btn-foto" data-aksi="edit" data-id="${esc(i.ID_Produk)}">Edit / Foto</button>
+            <button class="btn-edit" data-aksi="stok" data-id="${esc(i.ID_Produk)}" data-stok="${esc(i.Stok)}">Stok</button>
+            <button class="btn-hapus" data-aksi="hapus" data-id="${esc(i.ID_Produk)}">Hapus</button>
+          </td>
+        </tr>`).join('');
     } catch (err) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: red;">Gagal memuat data. Periksa koneksi internet Anda.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:red">Gagal memuat data.</td></tr>';
     }
   }
 
-  // 6. FUNGSI TAMBAH PRODUK
+  document.getElementById('tabel-produk-body').addEventListener('click', e => {
+    const b = e.target.closest('button[data-aksi]');
+    if (!b) return;
+    if (b.dataset.aksi === 'edit') bukaEdit(b.dataset.id);
+    if (b.dataset.aksi === 'stok') editStok(b.dataset.id, b.dataset.stok);
+    if (b.dataset.aksi === 'hapus') hapusProduk(b.dataset.id);
+  });
+
+  /* ---------- Foto: kompres di browser lalu upload ke GAS -> GitHub ---------- */
+  async function kompres(file, maxSisi) {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const skala = Math.min(1, maxSisi / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * skala);
+    c.height = Math.round(bmp.height * skala);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', KUALITAS));
+    return await new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onload = () => res(String(fr.result).split(',')[1]);
+      fr.onerror = rej;
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  async function uploadFiles(files, idProduk, maxSisi, statusEl) {
+    const urls = [];
+    for (let i = 0; i < files.length; i++) {
+      statusEl.textContent = `Mengupload foto ${i + 1} dari ${files.length}...`;
+      const base64 = await kompres(files[i], maxSisi);
+      const h = await kirim({ action: 'uploadFoto', idProduk, base64 });
+      if (h.status !== 'Success') throw new Error(h.message || 'Upload foto gagal');
+      urls.push(h.url);
+    }
+    statusEl.textContent = files.length ? `${files.length} foto berhasil diupload.` : '';
+    return urls;
+  }
+
+  /* ---------- Galeri (urutan, hapus) ---------- */
+  function renderGaleri(boxId) {
+    const arr = galeri[boxId];
+    const box = document.getElementById(boxId);
+    if (!arr.length) { box.innerHTML = '<span class="g-kosong">Belum ada foto.</span>'; return; }
+    box.innerHTML = arr.map((u, i) => `
+      <div class="g-item" data-i="${i}">
+        <img src="${esc(u)}" alt="Foto ${i + 1}" loading="lazy">
+        <span class="g-no">${i === 0 && boxId === 'editGaleri' ? 'Utama' : i + 1}</span>
+        <div class="g-act">
+          <button type="button" data-g="kiri" title="Geser ke depan">&larr;</button>
+          <button type="button" data-g="hapus" class="g-del" title="Hapus foto">&times;</button>
+          <button type="button" data-g="kanan" title="Geser ke belakang">&rarr;</button>
+        </div>
+      </div>`).join('');
+  }
+
+  ['editGaleri', 'heroGaleri'].forEach(id => {
+    document.getElementById(id).addEventListener('click', e => {
+      const b = e.target.closest('button[data-g]');
+      if (!b) return;
+      const i = Number(b.closest('.g-item').dataset.i);
+      const arr = galeri[id];
+      if (b.dataset.g === 'hapus') arr.splice(i, 1);
+      if (b.dataset.g === 'kiri' && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+      if (b.dataset.g === 'kanan' && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+      renderGaleri(id);
+    });
+  });
+
+  async function tambahFoto(boxId, inputId, idProduk, maxSisi, statusId, batas) {
+    const input = document.getElementById(inputId);
+    const st = document.getElementById(statusId);
+    const files = [...input.files];
+    if (!files.length) { st.textContent = 'Pilih foto dulu.'; return; }
+    if (galeri[boxId].length + files.length > batas) { st.textContent = `Maksimal ${batas} foto.`; return; }
+    try {
+      const urls = await uploadFiles(files, idProduk, maxSisi, st);
+      galeri[boxId].push(...urls);
+      renderGaleri(boxId);
+      input.value = '';
+    } catch (err) { st.textContent = 'Gagal: ' + err.message; }
+  }
+
+  /* ---------- Tambah produk ---------- */
+  function tampilPreview() {
+    const box = document.getElementById('preview');
+    box.innerHTML = '';
+    [...document.getElementById('fileFoto').files].forEach(f => {
+      const im = document.createElement('img');
+      im.src = URL.createObjectURL(f);
+      box.appendChild(im);
+    });
+  }
+
   async function tambahProduk(e) {
     e.preventDefault();
-    const pin = sessionStorage.getItem('adminPin');
-
-    const dataPayload = {
-      action: "tambahProduk",
-      pin: pin,
-      id: document.getElementById('idProduk').value,
-      nama: document.getElementById('namaProduk').value,
-      kategori: document.getElementById('kategoriProduk').value,
-      harga: document.getElementById('hargaProduk').value,
-      stok: document.getElementById('stokProduk').value,
-      gambar: document.getElementById('gambarProduk').value
-    };
-
-    // Ubah teks tombol saat loading
-    const btnSubmit = e.target.querySelector('button[type="submit"]');
-    const originalText = btnSubmit.innerText;
-    btnSubmit.innerText = "Menyimpan...";
-    btnSubmit.disabled = true;
-
+    const btn = document.getElementById('btn-simpan');
+    const teks = btn.innerText;
+    btn.innerText = 'Menyimpan...'; btn.disabled = true;
     try {
-      const response = await fetch(urlAPI, {
-        method: "POST",
-        body: JSON.stringify(dataPayload)
+      const id = document.getElementById('idProduk').value.trim();
+      const urls = await uploadFiles([...document.getElementById('fileFoto').files], id, 1400, document.getElementById('status-upload'));
+      const semua = [...urls, ...pecah(document.getElementById('gambarManual').value)];
+      if (!semua.length) { alert('Pilih minimal satu foto atau isi link gambar.'); return; }
+
+      const h = await kirim({
+        action: 'tambahProduk', id,
+        nama: document.getElementById('namaProduk').value,
+        kategori: document.getElementById('kategoriProduk').value,
+        harga: document.getElementById('hargaProduk').value,
+        stok: document.getElementById('stokProduk').value,
+        gambar: semua.join(','),
+        deskripsi: document.getElementById('deskripsiProduk').value
       });
-      const hasil = await response.json();
-      
-      if (hasil.status === "Success") {
-        alert("Produk berhasil ditambahkan!");
-        document.getElementById('form-tambah-produk').reset(); // Kosongkan form
-        muatDaftarProduk(); // Refresh tabel
-      } else {
-        alert("Gagal: " + hasil.message);
-        if (hasil.message.includes("PIN")) prosesLogout(); // Tendang keluar jika PIN salah
-      }
-    } catch (error) {
-      alert("Terjadi kesalahan sistem.");
+      if (h.status === 'Success') {
+        alert('Produk berhasil ditambahkan!');
+        document.getElementById('form-tambah-produk').reset();
+        document.getElementById('preview').innerHTML = '';
+        document.getElementById('status-upload').textContent = '';
+        muatDaftarProduk();
+      } else alert('Gagal: ' + h.message);
+    } catch (err) {
+      alert('Terjadi kesalahan: ' + err.message);
     } finally {
-      btnSubmit.innerText = originalText;
-      btnSubmit.disabled = false;
+      btn.innerText = teks; btn.disabled = false;
     }
   }
 
-  // 7. FUNGSI EDIT STOK
-  async function editStok(idProduk, stokLama) {
-    const stokBaru = prompt(`Berapa sisa stok baru untuk produk ${idProduk}?`, stokLama);
-    if (stokBaru === null || stokBaru === "") return; // Batal jika kosong
+  /* ---------- Edit produk (data + foto) ---------- */
+  function bukaEdit(id) {
+    const p = dataProduk.find(x => String(x.ID_Produk) === String(id));
+    if (!p) return;
+    document.getElementById('e-id').value = p.ID_Produk;
+    document.getElementById('e-judul').textContent = '(' + p.ID_Produk + ')';
+    document.getElementById('e-nama').value = p.Nama_Produk || '';
+    document.getElementById('e-kategori').value = p.Kategori || '';
+    document.getElementById('e-harga').value = p.Harga;
+    document.getElementById('e-stok').value = p.Stok;
+    document.getElementById('e-deskripsi').value = p.Deskripsi || '';
+    document.getElementById('editStatus').textContent = '';
+    document.getElementById('editFile').value = '';
+    galeri.editGaleri = pecah(p.URL_Gambar);
+    renderGaleri('editGaleri');
+    document.getElementById('modal-edit').classList.remove('hidden');
+  }
+  function tutupEdit() { document.getElementById('modal-edit').classList.add('hidden'); }
 
-    const pin = sessionStorage.getItem('adminPin');
-    const dataPayload = {
-      action: "editStok",
-      pin: pin,
-      id: idProduk,
-      stokBaru: parseInt(stokBaru)
-    };
-
+  async function simpanEdit(e) {
+    e.preventDefault();
+    if (!galeri.editGaleri.length) { alert('Produk harus punya minimal satu foto.'); return; }
+    const btn = document.getElementById('btn-simpan-edit');
+    btn.disabled = true; btn.innerText = 'Menyimpan...';
     try {
-      const response = await fetch(urlAPI, {
-        method: "POST",
-        body: JSON.stringify(dataPayload)
+      const h = await kirim({
+        action: 'editProduk',
+        id: document.getElementById('e-id').value,
+        nama: document.getElementById('e-nama').value,
+        kategori: document.getElementById('e-kategori').value,
+        harga: document.getElementById('e-harga').value,
+        stok: document.getElementById('e-stok').value,
+        deskripsi: document.getElementById('e-deskripsi').value,
+        gambar: galeri.editGaleri.join(',')
       });
-      const hasil = await response.json();
-      
-      if (hasil.status === "Success") {
-        muatDaftarProduk();
-      } else {
-        alert("Gagal: " + hasil.message);
-        if (hasil.message.includes("PIN")) prosesLogout();
-      }
-    } catch (error) {
-      alert("Terjadi kesalahan jaringan saat update stok.");
-    }
+      if (h.status === 'Success') { tutupEdit(); muatDaftarProduk(); }
+      else alert('Gagal: ' + h.message);
+    } catch (err) { alert('Terjadi kesalahan: ' + err.message); }
+    finally { btn.disabled = false; btn.innerText = 'Simpan Perubahan'; }
   }
 
-  // 8. FUNGSI HAPUS PRODUK
-  async function hapusProduk(idProduk) {
-    if (!confirm(`PERINGATAN!\nYakin ingin menghapus produk ${idProduk} dari database?`)) return;
-
-    const pin = sessionStorage.getItem('adminPin');
-    const dataPayload = {
-      action: "hapusProduk",
-      pin: pin,
-      id: idProduk
-    };
-
+  async function editStok(id, lama) {
+    const baru = prompt(`Berapa sisa stok baru untuk produk ${id}?`, lama);
+    if (baru === null || baru === '') return;
     try {
-      const response = await fetch(urlAPI, {
-        method: "POST",
-        body: JSON.stringify(dataPayload)
-      });
-      const hasil = await response.json();
-      
-      if (hasil.status === "Success") {
-        muatDaftarProduk();
-      } else {
-        alert("Gagal: " + hasil.message);
-        if (hasil.message.includes("PIN")) prosesLogout();
-      }
-    } catch (error) {
-      alert("Terjadi kesalahan jaringan saat menghapus data.");
-    }
+      const h = await kirim({ action: 'editStok', id, stokBaru: parseInt(baru) });
+      if (h.status === 'Success') muatDaftarProduk(); else alert('Gagal: ' + h.message);
+    } catch { alert('Terjadi kesalahan jaringan saat update stok.'); }
+  }
+
+  async function hapusProduk(id) {
+    if (!confirm(`PERINGATAN!\nYakin ingin menghapus produk ${id} dari database?`)) return;
+    try {
+      const h = await kirim({ action: 'hapusProduk', id });
+      if (h.status === 'Success') muatDaftarProduk(); else alert('Gagal: ' + h.message);
+    } catch { alert('Terjadi kesalahan jaringan saat menghapus data.'); }
+  }
+
+  /* ---------- Hero slideshow ---------- */
+  async function muatHero() {
+    try {
+      const r = await (await fetch(`${urlAPI}?action=getHero`)).json();
+      galeri.heroGaleri = Array.isArray(r) ? r : [];
+    } catch { galeri.heroGaleri = []; }
+    renderGaleri('heroGaleri');
+  }
+
+  async function simpanHero() {
+    const st = document.getElementById('heroStatus');
+    st.textContent = 'Menyimpan...';
+    try {
+      const h = await kirim({ action: 'simpanHero', urls: galeri.heroGaleri });
+      st.textContent = h.status === 'Success' ? 'Slideshow tersimpan.' : 'Gagal: ' + h.message;
+    } catch (err) { st.textContent = 'Gagal: ' + err.message; }
   }
 </script>
-
 </body>
 </html>
