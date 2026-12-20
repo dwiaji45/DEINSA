@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DEINSA - Fashion Muslim Bantul, Yogyakarta. Koleksi busana terbaru, pesan mudah lewat WhatsApp.">
+  <link rel="icon" href="https://lh3.googleusercontent.com/d/1XzBVc2AJfLyCVg3R8Vmvb3a03cWFUoHt">
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1XzBVc2AJfLyCVg3R8Vmvb3a03cWFUoHt">
+  <title>Koleksi | DEINSA</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/"><img src="https://lh3.googleusercontent.com/d/1dvL1gpVLCDuzvGaXJO_C6Qu1KQfPLat_" alt="DEINSA"></a>
+    <nav class="nav-links">
+      <a href="/" class="active">Koleksi</a>
+      <button class="btn-cart" id="btnCart" type="button">🛒 Keranjang (<span id="cartCount">0</span>)</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Koleksi Terbaru Kami</h2>
+      <input id="cari" class="search" type="search" placeholder="🔍 Cari nama pakaian atau kategori..." aria-label="Cari produk">
+      <div id="katalog" class="grid">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <p><strong>DEINSA - Fashion Muslim Bantul, Yogyakarta</strong></p>
+      <p>© 2026 DEINSA Official. All Rights Reserved.</p>
+    </div>
+    <div>
+      <p><strong>Kontak</strong></p>
+      <p>WhatsApp: 0816847468</p>
+      <p>📍 Yogyakarta, Indonesia</p>
+    </div>
+  </footer>
+
+  <!-- Modal detail produk -->
+  <div id="modalDetail" class="modal hidden" role="dialog" aria-modal="true" aria-label="Detail produk">
+    <div class="modal-box">
+      <button class="modal-close" type="button" aria-label="Tutup">&times;</button>
+      <div class="m-left">
+        <div class="slider" id="slider"></div>
+        <button class="slider-btn prev" id="prev" type="button" aria-label="Sebelumnya">&#10094;</button>
+        <button class="slider-btn next" id="next" type="button" aria-label="Berikutnya">&#10095;</button>
+        <div class="dots" id="dots"></div>
+      </div>
+      <div class="m-right">
+        <h3 id="dNama"></h3>
+        <div class="m-price" id="dHarga"></div>
+        <div><span class="tag" id="dKategori"></span><span class="tag" id="dStok"></span></div>
+        <h4 style="margin:.2rem 0 .4rem">Deskripsi Produk</h4>
+        <div class="m-desc" id="dDesk"></div>
+        <div class="m-actions">
+          <button class="btn btn-primary" id="dCart" type="button">🛍️ Tambah ke Keranjang</button>
+          <button class="btn btn-wa" id="dWA" type="button">Beli via WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal keranjang -->
+  <div id="modalCart" class="modal hidden" role="dialog" aria-modal="true" aria-label="Keranjang">
+    <div class="modal-box narrow">
+      <button class="modal-close" type="button" aria-label="Tutup">&times;</button>
+      <h3 style="margin:0">Keranjang Belanja</h3>
+      <div id="cartBody"></div>
+      <div class="cart-total"><span>Total</span><span id="cartTotal">Rp 0</span></div>
+      <button class="btn btn-wa" id="cartCheckout" type="button" style="width:100%">Checkout via WhatsApp</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/katalog.js"></script>
+</body>
+</html>

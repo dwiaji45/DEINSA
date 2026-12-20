@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard Admin - DEINSA</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="container">
+
+  <section id="sectionLogin" class="login-box">
+    <h2>Login Admin DEINSA</h2>
+    <form id="formLogin">
+      <div class="field">
+        <label for="inputPin">Masukkan PIN Keamanan:</label>
+        <input type="password" id="inputPin" required autocomplete="current-password" placeholder="Ketik PIN Anda di sini...">
+      </div>
+      <p class="error" id="loginError" role="alert"></p>
+      <button type="submit" class="btn-block">Masuk ke Dashboard</button>
+    </form>
+  </section>
+
+  <section id="sectionDashboard" class="hidden">
+    <div class="topbar">
+      <h2>Kelola Produk DEINSA</h2>
+      <button type="button" class="btn-logout" id="btnLogout">Keluar</button>
+    </div>
+    <hr>
+
+    <h3>+ Tambah Produk Baru</h3>
+    <form id="formTambah" class="grid-form">
+      <div class="field"><label for="idProduk">ID Produk (Kode Unik)</label><input id="idProduk" required placeholder="Contoh: DSN-004"></div>
+      <div class="field"><label for="namaProduk">Nama Pakaian</label><input id="namaProduk" required placeholder="Contoh: Gamis Sage"></div>
+      <div class="field"><label for="kategoriProduk">Kategori</label><input id="kategoriProduk" required placeholder="Atasan / Bawahan / Aksesoris"></div>
+      <div class="field"><label for="hargaProduk">Harga (Rp)</label><input type="number" min="0" id="hargaProduk" required placeholder="150000"></div>
+      <div class="field"><label for="stokProduk">Jumlah Stok Awal</label><input type="number" min="0" id="stokProduk" required placeholder="20"></div>
+      <div class="field">
+        <label for="gambarProduk">Link/URL Gambar</label>
+        <input id="gambarProduk" required placeholder="https://...">
+        <div class="hint">Lebih dari satu foto? Pisahkan dengan koma.</div>
+      </div>
+      <div class="field full"><label for="deskripsiProduk">Deskripsi (opsional)</label><input id="deskripsiProduk" placeholder="Bahan, ukuran, perawatan..."></div>
+      <div class="full"><button type="submit" class="btn-save btn-block">Simpan Produk ke Database</button></div>
+    </form>
+
+    <hr>
+
+    <div class="row"><h3>Daftar Inventaris</h3><button type="button" class="btn-gray" id="btnReload">Muat Ulang Data</button></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Nama Produk</th><th>Harga</th><th>Stok</th><th style="width:170px">Aksi</th></tr></thead>
+        <tbody id="tabelBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
