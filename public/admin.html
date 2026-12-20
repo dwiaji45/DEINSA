@@ -3,103 +3,253 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="noindex,nofollow">
   <title>Dashboard Admin - DEINSA</title>
-  <link rel="stylesheet" href="/css/admin.css">
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f4f4f9; color: #333; }
+    .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,.1); }
+    .hidden { display: none; }
+    form div { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; color: #2c3e50; }
+    input, textarea { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; }
+    input:focus, textarea:focus { border-color: #3498db; outline: none; }
+    button { padding: 10px 18px; background: #3498db; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #2980b9; }
+    button:disabled { opacity: .6; cursor: wait; }
+    button.logout-btn { background: #e74c3c; float: right; margin-top: -10px; }
+    button.btn-edit { background: #f39c12; margin-right: 5px; }
+    button.btn-hapus { background: #e74c3c; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
+    th, td { border: 1px solid #ecf0f1; padding: 12px; text-align: left; }
+    th { background: #2c3e50; color: #fff; }
+    tr:nth-child(even) { background: #f9f9f9; }
+    hr { border: 0; height: 1px; background: #eee; margin: 25px 0; }
+    .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .full-width { grid-column: span 2; }
+    .preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .preview img { width: 80px; height: 80px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
+    .hint { font-size: 12px; color: #7f8c8d; margin-top: 4px; }
+    #status-upload { font-size: 13px; color: #2c3e50; margin-top: 6px; }
+    @media (max-width: 640px) { .grid-form { grid-template-columns: 1fr; } .full-width { grid-column: span 1; } }
+  </style>
 </head>
 <body>
 <div class="container">
 
-  <section id="sectionLogin" class="login-box">
-    <h2>Login Admin DEINSA</h2>
-    <form id="formLogin">
-      <div class="field">
-        <label for="inputPin">Masukkan PIN Keamanan</label>
-        <input type="password" id="inputPin" required autocomplete="current-password" placeholder="Ketik PIN Anda di sini...">
+  <div id="section-login">
+    <h2 style="text-align:center;color:#2c3e50">Login Admin DEINSA</h2>
+    <form onsubmit="prosesLogin(event)" style="max-width:400px;margin:0 auto">
+      <div>
+        <label for="input-pin">Masukkan PIN Keamanan:</label>
+        <input type="password" id="input-pin" required placeholder="Ketik PIN Anda di sini...">
       </div>
-      <p class="error" id="loginError" role="alert"></p>
-      <button type="submit" class="btn-block">Masuk ke Dashboard</button>
+      <button type="submit" style="width:100%">Masuk ke Dashboard</button>
     </form>
-  </section>
+  </div>
 
-  <section id="sectionDashboard" class="hidden">
-    <div class="topbar">
-      <h2>Dashboard DEINSA</h2>
-      <button type="button" class="btn-logout" id="btnLogout">Keluar</button>
-    </div>
+  <div id="section-dashboard" class="hidden">
+    <button class="logout-btn" onclick="prosesLogout()">Keluar</button>
+    <h2>Kelola Produk DEINSA</h2>
+    <hr>
 
-    <div class="tabs" role="tablist">
-      <button type="button" class="tab on" data-tab="produk" role="tab">Produk</button>
-      <button type="button" class="tab" data-tab="pesanan" role="tab">Pesanan <span class="pill hidden" id="pillBaru"></span></button>
-    </div>
-
-    <!-- ===== TAB PRODUK ===== -->
-    <div id="tabProduk">
-      <h3 id="formJudul">+ Tambah Produk Baru</h3>
-      <form id="formProduk" class="grid-form">
-        <div class="field"><label for="idProduk">ID Produk (kode unik)</label><input id="idProduk" required placeholder="Contoh: DSN-004"></div>
-        <div class="field"><label for="namaProduk">Nama Pakaian</label><input id="namaProduk" required placeholder="Contoh: Gamis Sage"></div>
-        <div class="field"><label for="kategoriProduk">Kategori</label><input id="kategoriProduk" required placeholder="Gamis / Hijab / Tunik ..."></div>
-        <div class="field"><label for="stokProduk">Stok</label><input type="number" min="0" id="stokProduk" required placeholder="20"></div>
-        <div class="field"><label for="hargaProduk">Harga jual (Rp)</label><input type="number" min="0" id="hargaProduk" required placeholder="150000"></div>
-        <div class="field">
-          <label for="coretProduk">Harga coret / sebelum diskon (opsional)</label>
-          <input type="number" min="0" id="coretProduk" placeholder="200000">
-          <div class="hint">Isi lebih tinggi dari harga jual untuk memunculkan label diskon otomatis.</div>
-        </div>
-        <div class="field full">
-          <label for="gambarProduk">Link gambar</label>
-          <input id="gambarProduk" required placeholder="https://...">
-          <div class="hint">Lebih dari satu foto? Pisahkan dengan koma. Foto pertama jadi sampul.</div>
-        </div>
-        <div class="field"><label for="ukuranProduk">Ukuran (opsional)</label><input id="ukuranProduk" placeholder="S, M, L, XL"><div class="hint">Pisahkan dengan koma.</div></div>
-        <div class="field"><label for="warnaProduk">Warna (opsional)</label><input id="warnaProduk" placeholder="Sage, Krem, Hitam"><div class="hint">Pisahkan dengan koma.</div></div>
-        <div class="field">
-          <label for="labelProduk">Label (opsional)</label>
-          <input id="labelProduk" list="daftarLabel" placeholder="Baru / Terlaris">
-          <datalist id="daftarLabel"><option value="Baru"><option value="Terlaris"><option value="Limited"></datalist>
-        </div>
-        <div class="field full"><label for="deskripsiProduk">Deskripsi (opsional)</label><textarea id="deskripsiProduk" rows="3" placeholder="Bahan, ukuran, perawatan..."></textarea></div>
-        <div class="full actions-row">
-          <button type="submit" class="btn-save" id="btnSimpan">Simpan Produk ke Database</button>
-          <button type="button" class="btn-gray hidden" id="btnBatal">Batal Edit</button>
-        </div>
-      </form>
-
-      <hr>
-      <div class="row">
-        <h3>Daftar Inventaris</h3>
-        <div class="row-tools">
-          <input type="search" id="cariAdmin" placeholder="Cari ID / nama / kategori..." aria-label="Cari produk">
-          <button type="button" class="btn-gray" id="btnReload">Muat Ulang</button>
-        </div>
+    <h3>+ Tambah Produk Baru</h3>
+    <form id="form-tambah-produk" onsubmit="tambahProduk(event)" class="grid-form">
+      <div><label>ID Produk (Kode Unik):</label><input type="text" id="idProduk" placeholder="Contoh: DSN-004" required></div>
+      <div><label>Nama Pakaian:</label><input type="text" id="namaProduk" placeholder="Contoh: Kemeja Putih" required></div>
+      <div><label>Kategori:</label><input type="text" id="kategoriProduk" placeholder="Atasan / Bawahan / Aksesoris" required></div>
+      <div><label>Harga (Rp):</label><input type="number" id="hargaProduk" placeholder="Contoh: 150000" required min="0"></div>
+      <div><label>Jumlah Stok Awal:</label><input type="number" id="stokProduk" placeholder="Contoh: 20" required min="0"></div>
+      <div></div>
+      <div class="full-width">
+        <label>Foto Produk (bisa pilih banyak):</label>
+        <input type="file" id="fileFoto" accept="image/*" multiple onchange="tampilPreview()">
+        <div class="hint">Foto otomatis dikecilkan (maks 1400px) lalu disimpan di GitHub.</div>
+        <div class="preview" id="preview"></div>
+        <div id="status-upload"></div>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th style="width:60px">Foto</th><th>Produk</th><th>Harga</th><th>Stok</th><th style="width:230px">Aksi</th></tr></thead>
-          <tbody id="tabelProduk"></tbody>
-        </table>
+      <div class="full-width">
+        <label>Atau link gambar manual (opsional, pisahkan koma):</label>
+        <input type="text" id="gambarManual" placeholder="https://...">
       </div>
-    </div>
+      <div class="full-width">
+        <label>Deskripsi (penting untuk Google):</label>
+        <textarea id="deskripsiProduk" rows="4" placeholder="Bahan, ukuran, warna, cara perawatan..."></textarea>
+      </div>
+      <div class="full-width">
+        <button type="submit" id="btn-simpan" style="width:100%;background:#2ecc71">Simpan Produk ke Database</button>
+      </div>
+    </form>
 
-    <!-- ===== TAB PESANAN ===== -->
-    <div id="tabPesanan" class="hidden">
-      <div class="row">
-        <h3>Pesanan Masuk</h3>
-        <button type="button" class="btn-gray" id="btnReloadPesanan">Muat Ulang</button>
-      </div>
-      <p class="hint">Pesanan tercatat dengan status <b>Baru</b>. Stok baru berkurang saat status diubah ke <b>Dikonfirmasi</b> atau <b>Selesai</b> (sekali saja), dan dikembalikan jika dibatalkan setelahnya.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Pesanan</th><th>Pelanggan</th><th>Item</th><th>Total</th><th style="width:150px">Status</th></tr></thead>
-          <tbody id="tabelPesanan"></tbody>
-        </table>
-      </div>
+    <hr>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Daftar Inventaris</h3>
+      <button onclick="muatDaftarProduk()" style="background:#95a5a6">Muat Ulang Data</button>
     </div>
-  </section>
-
+    <table>
+      <thead><tr><th>ID</th><th>Nama Produk</th><th>Harga</th><th>Stok</th><th style="width:170px">Aksi</th></tr></thead>
+      <tbody id="tabel-produk-body"><tr><td colspan="5" style="text-align:center">Memuat data...</td></tr></tbody>
+    </table>
+  </div>
 </div>
-<script src="/js/common.js"></script>
-<script src="/js/admin.js"></script>
+
+<script>
+  const urlAPI = 'https://script.google.com/macros/s/AKfycbzVUGRXk3b-JEBc86Gu_BZ4oep1CR6dMcISknFtSYrNJCMadYvGenMq-ZJPAlqFa73fLQ/exec';
+  const MAX_SISI = 1400, KUALITAS = 0.82;
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  window.onload = () => { if (sessionStorage.getItem('adminPin')) tampilkanDashboard(); };
+
+  function prosesLogin(e) {
+    e.preventDefault();
+    sessionStorage.setItem('adminPin', document.getElementById('input-pin').value);
+    tampilkanDashboard();
+  }
+  function prosesLogout() {
+    sessionStorage.removeItem('adminPin');
+    document.getElementById('section-dashboard').classList.add('hidden');
+    document.getElementById('section-login').classList.remove('hidden');
+    document.getElementById('input-pin').value = '';
+  }
+  function tampilkanDashboard() {
+    document.getElementById('section-login').classList.add('hidden');
+    document.getElementById('section-dashboard').classList.remove('hidden');
+    muatDaftarProduk();
+  }
+
+  async function kirim(payload) {
+    const r = await fetch(urlAPI, { method: 'POST', body: JSON.stringify({ ...payload, pin: sessionStorage.getItem('adminPin') }) });
+    const h = await r.json();
+    if (h.status !== 'Success' && /PIN/i.test(h.message || '')) prosesLogout();
+    return h;
+  }
+
+  async function muatDaftarProduk() {
+    const tbody = document.getElementById('tabel-produk-body');
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center">Sedang menyinkronkan data...</td></tr>';
+    try {
+      const data = await (await fetch(`${urlAPI}?action=getProduk`)).json();
+      if (!data.length) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center">Belum ada produk.</td></tr>'; return; }
+      tbody.innerHTML = data.map(i => `
+        <tr>
+          <td><strong>${esc(i.ID_Produk)}</strong></td>
+          <td>${esc(i.Nama_Produk)}<br><small style="color:#7f8c8d">${esc(i.Kategori)}</small></td>
+          <td>Rp ${Number(i.Harga).toLocaleString('id-ID')}</td>
+          <td><strong>${esc(i.Stok)}</strong></td>
+          <td>
+            <button class="btn-edit" data-aksi="stok" data-id="${esc(i.ID_Produk)}" data-stok="${esc(i.Stok)}">Edit Stok</button>
+            <button class="btn-hapus" data-aksi="hapus" data-id="${esc(i.ID_Produk)}">Hapus</button>
+          </td>
+        </tr>`).join('');
+    } catch (err) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:red">Gagal memuat data.</td></tr>';
+    }
+  }
+
+  document.getElementById('tabel-produk-body').addEventListener('click', e => {
+    const b = e.target.closest('button[data-aksi]');
+    if (!b) return;
+    if (b.dataset.aksi === 'stok') editStok(b.dataset.id, b.dataset.stok);
+    if (b.dataset.aksi === 'hapus') hapusProduk(b.dataset.id);
+  });
+
+  // ---------- FOTO: kompres di browser, lalu upload ke GAS -> GitHub ----------
+  function tampilPreview() {
+    const box = document.getElementById('preview');
+    box.innerHTML = '';
+    [...document.getElementById('fileFoto').files].forEach(f => {
+      const im = document.createElement('img');
+      im.src = URL.createObjectURL(f);
+      box.appendChild(im);
+    });
+  }
+
+  async function kompres(file) {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const skala = Math.min(1, MAX_SISI / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * skala);
+    c.height = Math.round(bmp.height * skala);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', KUALITAS));
+    return await new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onload = () => res(String(fr.result).split(',')[1]);
+      fr.onerror = rej;
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  async function uploadSemuaFoto(idProduk) {
+    const files = [...document.getElementById('fileFoto').files];
+    const st = document.getElementById('status-upload');
+    const urls = [];
+    for (let i = 0; i < files.length; i++) {
+      st.textContent = `Mengupload foto ${i + 1} dari ${files.length}...`;
+      const base64 = await kompres(files[i]);
+      const h = await kirim({ action: 'uploadFoto', idProduk, base64, ext: 'jpg' });
+      if (h.status !== 'Success') throw new Error(h.message || 'Upload foto gagal');
+      urls.push(h.url);
+    }
+    st.textContent = files.length ? `${files.length} foto berhasil diupload.` : '';
+    return urls;
+  }
+
+  async function tambahProduk(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btn-simpan');
+    const teks = btn.innerText;
+    btn.innerText = 'Menyimpan...'; btn.disabled = true;
+    try {
+      const id = document.getElementById('idProduk').value.trim();
+      const urls = await uploadSemuaFoto(id);
+      const manual = document.getElementById('gambarManual').value.split(',').map(s => s.trim()).filter(Boolean);
+      const semua = [...urls, ...manual];
+      if (!semua.length) { alert('Pilih minimal satu foto atau isi link gambar.'); return; }
+
+      const h = await kirim({
+        action: 'tambahProduk',
+        id,
+        nama: document.getElementById('namaProduk').value,
+        kategori: document.getElementById('kategoriProduk').value,
+        harga: document.getElementById('hargaProduk').value,
+        stok: document.getElementById('stokProduk').value,
+        gambar: semua.join(','),
+        deskripsi: document.getElementById('deskripsiProduk').value
+      });
+      if (h.status === 'Success') {
+        alert('Produk berhasil ditambahkan!');
+        document.getElementById('form-tambah-produk').reset();
+        document.getElementById('preview').innerHTML = '';
+        document.getElementById('status-upload').textContent = '';
+        muatDaftarProduk();
+      } else alert('Gagal: ' + h.message);
+    } catch (err) {
+      alert('Terjadi kesalahan: ' + err.message);
+    } finally {
+      btn.innerText = teks; btn.disabled = false;
+    }
+  }
+
+  async function editStok(id, lama) {
+    const baru = prompt(`Berapa sisa stok baru untuk produk ${id}?`, lama);
+    if (baru === null || baru === '') return;
+    try {
+      const h = await kirim({ action: 'editStok', id, stokBaru: parseInt(baru) });
+      if (h.status === 'Success') muatDaftarProduk(); else alert('Gagal: ' + h.message);
+    } catch { alert('Terjadi kesalahan jaringan saat update stok.'); }
+  }
+
+  async function hapusProduk(id) {
+    if (!confirm(`PERINGATAN!\nYakin ingin menghapus produk ${id} dari database?`)) return;
+    try {
+      const h = await kirim({ action: 'hapusProduk', id });
+      if (h.status === 'Success') muatDaftarProduk(); else alert('Gagal: ' + h.message);
+    } catch { alert('Terjadi kesalahan jaringan saat menghapus data.'); }
+  }
+</script>
 </body>
 </html>

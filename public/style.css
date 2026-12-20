@@ -1,0 +1,44 @@
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f4f9; margin: 0; color: #333; }
+a { color: inherit; }
+.navbar { background: #2c3e50; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+.nav-brand { color: #fff; font-size: 24px; font-weight: bold; text-decoration: none; letter-spacing: 2px; }
+.nav-links a { color: #ecf0f1; text-decoration: none; margin-left: 20px; font-size: 15px; font-weight: 500; }
+.nav-links a:hover { color: #3498db; }
+
+.main-content { padding: 40px 20px; text-align: center; min-height: 70vh; }
+.main-content h1 { color: #2c3e50; margin: 0 0 25px; }
+#inputCari { padding: 12px 20px; width: 80%; max-width: 500px; margin-bottom: 40px; border-radius: 25px; border: 1px solid #ccc; font-size: 15px; outline: none; text-align: center; }
+#katalog-busana { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; }
+
+.kartu-produk { display: block; text-decoration: none; background: #fff; padding: 15px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,.08); width: 240px; text-align: left; transition: transform .2s, box-shadow .2s; position: relative; }
+.kartu-produk:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,.15); }
+.kartu-produk img { width: 100%; height: 260px; object-fit: cover; border-radius: 8px; margin-bottom: 15px; background: #eee; }
+.kartu-produk h3 { margin: 0 0 8px; font-size: 1.1em; color: #2c3e50; }
+.kartu-produk p { margin: 5px 0; color: #7f8c8d; font-size: .9em; }
+.kartu-produk .kat { font-size: .85em; }
+.harga { font-weight: bold; color: #e74c3c !important; font-size: 1.15em !important; margin-top: 10px !important; }
+.habis { display: inline-block; background: #e74c3c; color: #fff; font-size: .75em; padding: 3px 8px; border-radius: 4px; }
+.label-klik { display: block; text-align: center; background: #ecf0f1; padding: 8px; border-radius: 6px; margin-top: 15px; font-size: .85em; font-weight: bold; color: #2c3e50; }
+.kartu-produk:hover .label-klik { background: #3498db; color: #fff; }
+
+.detail { max-width: 950px; margin: 0 auto; padding: 25px 20px; min-height: 70vh; }
+.crumb { font-size: .9em; color: #7f8c8d; margin-bottom: 15px; }
+.crumb a { text-decoration: none; color: #3498db; }
+.detail-grid { display: flex; flex-wrap: wrap; gap: 30px; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,.08); }
+.detail-grid > div { flex: 1; min-width: 300px; }
+.foto-utama { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #f9f9f9; }
+.thumbs { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.thumbs img { width: 70px; height: 70px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid transparent; }
+.thumbs img:hover { border-color: #2c3e50; }
+.detail-info h1 { margin: 0 0 10px; color: #2c3e50; font-size: 1.8em; }
+.detail-info h2 { font-size: 1em; color: #2c3e50; margin: 15px 0 5px; }
+.modal-harga { color: #e74c3c; font-size: 1.5em; font-weight: bold; margin-bottom: 15px; }
+.modal-badge { display: inline-block; background: #ecf0f1; padding: 5px 10px; border-radius: 4px; font-size: .9em; margin: 0 10px 15px 0; }
+.modal-deskripsi { color: #555; line-height: 1.6; white-space: pre-wrap; font-size: .95em; }
+.btn-pesan { display: block; text-align: center; text-decoration: none; padding: 15px; background: #25D366; color: #fff; border-radius: 8px; font-weight: bold; font-size: 1.1em; margin-top: 20px; }
+.btn-pesan:hover { background: #128C7E; }
+
+footer { background: #2c3e50; color: #ecf0f1; padding: 40px 20px 20px; margin-top: 40px; }
+.footer-content { max-width: 800px; margin: 0 auto; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; }
+footer p { font-size: 14px; color: #bdc3c7; }
+footer a { color: #bdc3c7; }
